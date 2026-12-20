@@ -25,10 +25,12 @@ bun test
 
 ## Release
 
-Needs a clean git tree and `npm login` (or a `NPM_CONFIG_TOKEN`).
+One-time setup: add an `NPM_TOKEN` repository secret on GitHub (npmjs.com > Access Tokens > Granular, "Read and write").
 
 ```sh
 bun run release:patch   # or release:minor / release:major
 ```
 
-Each one bumps the version with `bun pm version` (commit + tag), pushes with the tag, then publishes. `prepublishOnly` typechecks and builds first.
+`bun pm version` bumps the version, commits and tags it (it refuses a dirty tree), then the tag gets pushed. The tag starts the "Publish to npm" workflow, which typechecks, tests, builds and publishes with provenance.
+
+Every push and pull request also runs the CI workflow: typecheck, tests, build.
