@@ -34,6 +34,6 @@ One-time setup, with npm Trusted Publishing (no token):
 bun run release:patch   # or release:minor / release:major
 ```
 
-`bun pm version` bumps the version, commits and tags it (it refuses a dirty tree), then the tag gets pushed. The tag starts the "Publish to npm" workflow, which typechecks, tests, builds and publishes (provenance is added automatically).
+`bun pm version` bumps the version, commits and tags it (it refuses a dirty tree), then the tag gets pushed. The tag starts the "Publish to npm" workflow, which typechecks, tests, builds, publishes (provenance is added automatically), then creates the GitHub Release with generated notes.
 
 Every push and pull request also runs the CI workflow: typecheck, tests, build.

@@ -18,5 +18,5 @@
 
     "types": ["bun"]
   },
-  "include": ["src", "bun.build.ts"]
+  "include": ["src", "tests", "bun.build.ts"]
 }

@@ -1,4 +1,5 @@
-# Publishes to npm when a version tag is pushed (`bun run release:*` pushes one).
+# Publishes to npm when a version tag is pushed (`bun run release:*` pushes one), then creates the
+# GitHub Release for that tag.
 # Uses npm Trusted Publishing, no token: link this repo and `publish.yml` once in the package's
 # settings on npmjs.com (Trusted Publisher > GitHub Actions). The package must exist on npm first.
 name: Publish to npm
@@ -8,7 +9,8 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: read
+  # Write, to create the GitHub Release.
+  contents: write
   # The signed GitHub identity npm checks instead of a token. Also signs the provenance badge.
   id-token: write
 
@@ -27,3 +29,8 @@ jobs:
       - run: bun install --frozen-lockfile
       # prepublishOnly typechecks, tests and builds first.
       - run: npm publish --access public
+
+      # Only once npm has the version: a failed publish leaves no Release behind.
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
