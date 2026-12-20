@@ -1,3 +1,6 @@
-type Test = "test" | "not-test";
-const a: Test = "test";
-console.log(a, 3);
+export type Greeting = "hello" | "bye";
+
+/** Example export, replace with the library's API. */
+export function greet(greeting: Greeting, name: string): string {
+  return `${greeting}, ${name}`;
+}
