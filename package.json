@@ -18,7 +18,8 @@
   "scripts": {
     "build": "bun run bun.build.ts && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "bun run typecheck && bun run build",
+    "test": "bun test",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build",
     "release:patch": "bun pm version patch && git push --follow-tags && bun publish --access public",
     "release:minor": "bun pm version minor && git push --follow-tags && bun publish --access public",
     "release:major": "bun pm version major && git push --follow-tags && bun publish --access public"

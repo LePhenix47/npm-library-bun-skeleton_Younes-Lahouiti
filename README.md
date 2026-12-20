@@ -20,6 +20,7 @@ import { greet } from "@lephenix47/[PACKAGE NAME]";
 bun install
 bun run build       # dist/: bundled JS + .d.ts
 bun run typecheck
+bun test
 ```
 
 ## Release
