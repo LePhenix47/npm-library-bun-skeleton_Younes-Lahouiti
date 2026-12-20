@@ -1,5 +1,6 @@
 # Publishes to npm when a version tag is pushed (`bun run release:*` pushes one).
-# Needs an NPM_TOKEN repository secret: npmjs.com > Access Tokens > Granular, "Read and write".
+# Uses npm Trusted Publishing, no token: link this repo and `publish.yml` once in the package's
+# settings on npmjs.com (Trusted Publisher > GitHub Actions). The package must exist on npm first.
 name: Publish to npm
 
 on:
@@ -8,7 +9,7 @@ on:
 
 permissions:
   contents: read
-  # Lets npm sign the provenance statement (the "Built and signed on GitHub Actions" badge).
+  # The signed GitHub identity npm checks instead of a token. Also signs the provenance badge.
   id-token: write
 
 jobs:
@@ -17,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
-      # npm publishes (Bun can't sign provenance), Node 24 ships npm 11.
+      # npm publishes: Trusted Publishing needs npm 11.5+, which Node 24 ships.
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -25,6 +26,4 @@ jobs:
 
       - run: bun install --frozen-lockfile
       # prepublishOnly typechecks, tests and builds first.
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public

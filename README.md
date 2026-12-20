@@ -25,12 +25,15 @@ bun test
 
 ## Release
 
-One-time setup: add an `NPM_TOKEN` repository secret on GitHub (npmjs.com > Access Tokens > Granular, "Read and write").
+One-time setup, with npm Trusted Publishing (no token):
+
+1. Publish the first version by hand: `npm login`, then `npm publish --access public`.
+2. On npmjs.com, in the package's settings, add a Trusted Publisher: GitHub Actions, this repo, workflow `publish.yml`.
 
 ```sh
 bun run release:patch   # or release:minor / release:major
 ```
 
-`bun pm version` bumps the version, commits and tags it (it refuses a dirty tree), then the tag gets pushed. The tag starts the "Publish to npm" workflow, which typechecks, tests, builds and publishes with provenance.
+`bun pm version` bumps the version, commits and tags it (it refuses a dirty tree), then the tag gets pushed. The tag starts the "Publish to npm" workflow, which typechecks, tests, builds and publishes (provenance is added automatically).
 
 Every push and pull request also runs the CI workflow: typecheck, tests, build.
